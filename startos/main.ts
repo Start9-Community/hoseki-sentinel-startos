@@ -5,6 +5,7 @@ import { i18n } from './i18n'
 import { resolveMempoolUrl } from './mempool'
 import { sdk } from './sdk'
 import { appUser, uiHostId, uiPort } from './utils'
+import { versionGraph } from './versions'
 
 export const main = sdk.setupMain(async ({ effects }) => {
   console.info(i18n('Starting Bitcoin Control Center'))
@@ -68,6 +69,8 @@ export const main = sdk.setupMain(async ({ effects }) => {
           LOG_LEVEL: config?.['log-level'] ?? 'info',
           // Every route needs the PIN, set from the Set PIN action and accepted over HTTPS or Tor only.
           SENTINEL_PIN: 'startos',
+          SENTINEL_RELEASE_VERSION: versionGraph.current.options.version,
+          SENTINEL_RELEASE_PLATFORM: 'start9',
         },
       },
       ready: {

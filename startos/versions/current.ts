@@ -1,41 +1,41 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.4.4:0',
+  version: '1.4.5:0',
   releaseNotes: {
-    en_US: `A smoother window on Mac and a few small fixes.
+    en_US: `Better privacy and reliability.
 
-- Mac: resizing the window is smooth again.
-- Connecting: if you try an onion address while Tor is off, Control Center now asks you to turn Tor on.
-- Reliability: general fixes and updates to third-party components.
+- Manual accounts: invalid amounts are now caught before they're saved.
+- Updates: the update check is now anonymous and goes over Tor when Tor is on.
+- Reliability: general fixes and updated third-party components.
 
 Existing accounts, settings, and statements carry over automatically.`,
-    es_ES: `Una ventana más fluida en Mac y algunas pequeñas correcciones.
+    es_ES: `Más privacidad y fiabilidad.
 
-- Mac: cambiar el tamaño de la ventana vuelve a ser fluido.
-- Conexión: si intentas usar una dirección onion con Tor desactivado, Control Center ahora te pide que actives Tor.
-- Fiabilidad: correcciones generales y actualizaciones de componentes de terceros.
+- Cuentas manuales: los importes no válidos ahora se detectan antes de guardarse.
+- Actualizaciones: la búsqueda de actualizaciones ahora es anónima y pasa por Tor cuando Tor está activado.
+- Fiabilidad: correcciones generales y componentes de terceros actualizados.
 
 Las cuentas, los ajustes y los estados de cuenta existentes se conservan automáticamente.`,
-    de_DE: `Ein flüssigeres Fenster auf dem Mac und einige kleine Korrekturen.
+    de_DE: `Mehr Privatsphäre und Zuverlässigkeit.
 
-- Mac: Die Größenänderung des Fensters funktioniert wieder flüssig.
-- Verbindung: Wenn du eine Onion-Adresse bei ausgeschaltetem Tor verwendest, bittet Control Center dich jetzt, Tor einzuschalten.
-- Zuverlässigkeit: Allgemeine Korrekturen und Updates für Komponenten von Drittanbietern.
+- Manuelle Konten: Ungültige Beträge werden jetzt erkannt, bevor sie gespeichert werden.
+- Updates: Die Update-Prüfung ist jetzt anonym und läuft über Tor, wenn Tor eingeschaltet ist.
+- Zuverlässigkeit: Allgemeine Korrekturen und aktualisierte Komponenten von Drittanbietern.
 
 Bestehende Konten, Einstellungen und Kontoauszüge werden automatisch übernommen.`,
-    pl_PL: `Płynniejsze okno na Macu i kilka drobnych poprawek.
+    pl_PL: `Większa prywatność i niezawodność.
 
-- Mac: zmiana rozmiaru okna znów jest płynna.
-- Połączenie: jeśli spróbujesz użyć adresu onion przy wyłączonym Tor, Control Center poprosi teraz o włączenie Tor.
-- Niezawodność: ogólne poprawki i aktualizacje komponentów zewnętrznych.
+- Konta ręczne: nieprawidłowe kwoty są teraz wychwytywane przed zapisaniem.
+- Aktualizacje: sprawdzanie aktualizacji jest teraz anonimowe i przechodzi przez Tor, gdy Tor jest włączony.
+- Niezawodność: ogólne poprawki i zaktualizowane komponenty zewnętrzne.
 
 Istniejące konta, ustawienia i wyciągi zostają przeniesione automatycznie.`,
-    fr_FR: `Une fenêtre plus fluide sur Mac et quelques petites corrections.
+    fr_FR: `Plus de confidentialité et de fiabilité.
 
-- Mac : le redimensionnement de la fenêtre est de nouveau fluide.
-- Connexion : si vous essayez une adresse onion alors que Tor est désactivé, Control Center vous demande désormais d'activer Tor.
-- Fiabilité : corrections générales et mises à jour de composants tiers.
+- Comptes manuels : les montants invalides sont désormais détectés avant d'être enregistrés.
+- Mises à jour : la vérification des mises à jour est désormais anonyme et passe par Tor lorsque Tor est activé.
+- Fiabilité : corrections générales et composants tiers mis à jour.
 
 Les comptes, paramètres et relevés existants sont conservés automatiquement.`,
   },
