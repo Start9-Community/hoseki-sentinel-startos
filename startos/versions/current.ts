@@ -1,36 +1,41 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.5.1:0',
+  version: '1.5.2:0',
   releaseNotes: {
-    en_US: `Tor connects again for returning desktop users.
+    en_US: `Clearer account counts and signed Windows installers.
 
-- Desktop: if Tor had been idle long enough to go dormant, turning on Connect via Tor could leave it stuck until it timed out after two minutes. Tor now wakes up when the app starts and connects.
-- Tor errors: if Tor still can't connect within two minutes, the message no longer tells you to check your network, since the network often isn't the cause.
+- Accounts: "Verified" now counts only wallets with proof of ownership. Connected exchanges are shown separately as "Connected", so connecting an exchange like Strike no longer makes it look verified.
+- Windows: the installer is now signed and timestamped, so Windows can show a verified publisher instead of an unknown one.
+- Reliability: updated third-party components.
 
 Existing accounts, settings, and statements carry over automatically.`,
-    es_ES: `Tor vuelve a conectarse para quienes regresan a la app de escritorio.
+    es_ES: `Recuentos de cuentas más claros e instaladores de Windows firmados.
 
-- Escritorio: si Tor llevaba inactivo el tiempo suficiente para quedar en reposo, activar Connect via Tor podía dejarlo atascado hasta agotar el tiempo de espera de dos minutos. Ahora Tor se activa cuando se inicia la app y se conecta.
-- Errores de Tor: si Tor sigue sin poder conectarse en dos minutos, el mensaje ya no te pide que revises tu red, porque a menudo la red no es la causa.
+- Cuentas: "Verified" ahora cuenta solo las billeteras con prueba de propiedad. Los exchanges conectados se muestran por separado como "Connected", así que conectar un exchange como Strike ya no hace que parezca verificado.
+- Windows: el instalador ahora está firmado y con marca de tiempo, por lo que Windows puede mostrar un editor verificado en lugar de uno desconocido.
+- Fiabilidad: se actualizaron componentes de terceros.
 
 Las cuentas, los ajustes y los estados de cuenta existentes se conservan automáticamente.`,
-    de_DE: `Tor verbindet sich wieder für zurückkehrende Desktop-Nutzer.
+    de_DE: `Klarere Kontenzählungen und signierte Windows-Installer.
 
-- Desktop: Wenn Tor lange genug inaktiv war, um in den Ruhezustand zu gehen, konnte das Einschalten von Connect via Tor hängen bleiben, bis nach zwei Minuten die Zeit ablief. Tor wacht jetzt beim Start der App auf und verbindet sich.
-- Tor-Fehler: Wenn Tor sich innerhalb von zwei Minuten trotzdem nicht verbinden kann, fordert dich die Meldung nicht mehr auf, dein Netzwerk zu prüfen, da das Netzwerk oft nicht die Ursache ist.
+- Konten: "Verified" zählt jetzt nur Wallets mit Eigentumsnachweis. Verbundene Börsen werden separat als "Connected" angezeigt, sodass das Verbinden einer Börse wie Strike sie nicht mehr als verifiziert erscheinen lässt.
+- Windows: Der Installer ist jetzt signiert und mit einem Zeitstempel versehen, sodass Windows einen verifizierten Herausgeber statt eines unbekannten anzeigen kann.
+- Zuverlässigkeit: Komponenten von Drittanbietern wurden aktualisiert.
 
 Bestehende Konten, Einstellungen und Kontoauszüge werden automatisch übernommen.`,
-    pl_PL: `Tor znów łączy się dla powracających użytkowników aplikacji desktopowej.
+    pl_PL: `Jaśniejsze liczby kont i podpisane instalatory Windows.
 
-- Desktop: jeśli Tor był bezczynny na tyle długo, że przeszedł w stan uśpienia, włączenie Connect via Tor mogło zawiesić się aż do upływu dwuminutowego limitu czasu. Teraz Tor budzi się przy starcie aplikacji i łączy się.
-- Błędy Tor: jeśli Tor nadal nie może się połączyć w ciągu dwóch minut, komunikat nie każe już sprawdzać sieci, bo często to nie sieć jest przyczyną.
+- Konta: "Verified" liczy teraz tylko portfele z dowodem własności. Połączone giełdy są pokazywane osobno jako "Connected", więc połączenie giełdy takiej jak Strike nie sprawia już wrażenia, że jest zweryfikowana.
+- Windows: instalator jest teraz podpisany i opatrzony znacznikiem czasu, więc Windows może pokazać zweryfikowanego wydawcę zamiast nieznanego.
+- Niezawodność: zaktualizowano komponenty firm trzecich.
 
 Istniejące konta, ustawienia i wyciągi zostają przeniesione automatycznie.`,
-    fr_FR: `Tor se connecte à nouveau pour les utilisateurs qui reviennent sur l'application de bureau.
+    fr_FR: `Des décomptes de comptes plus clairs et des installateurs Windows signés.
 
-- Bureau : si Tor était resté inactif assez longtemps pour passer en veille, activer Connect via Tor pouvait rester bloqué jusqu'à l'expiration du délai de deux minutes. Tor se réveille désormais au démarrage de l'application et se connecte.
-- Erreurs Tor : si Tor ne parvient toujours pas à se connecter en deux minutes, le message ne vous demande plus de vérifier votre réseau, car le réseau n'est souvent pas en cause.
+- Comptes : "Verified" ne compte désormais que les portefeuilles avec une preuve de propriété. Les plateformes d'échange connectées apparaissent séparément sous "Connected", de sorte que connecter une plateforme comme Strike ne la fait plus paraître vérifiée.
+- Windows : l'installateur est désormais signé et horodaté, ce qui permet à Windows d'afficher un éditeur vérifié plutôt qu'un éditeur inconnu.
+- Fiabilité : des composants tiers ont été mis à jour.
 
 Les comptes, paramètres et relevés existants sont conservés automatiquement.`,
   },
