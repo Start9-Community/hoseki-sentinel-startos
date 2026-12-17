@@ -62,8 +62,9 @@ export const main = sdk.setupMain(async ({ effects }) => {
         env: {
           SENTINEL_ALLOWED_HOSTS: allowedHosts,
           MEMPOOL_API_URL: mempoolUrl,
-          ELECTRUM_HOST: electrs.host,
-          ELECTRUM_PORT: electrs.port,
+          // Never inherit an Electrum endpoint from the image.
+          ELECTRUM_HOST: electrs?.host,
+          ELECTRUM_PORT: electrs?.port,
           ELECTRUM_PROTOCOL: 'tcp',
           BITCOIN_NETWORK: 'mainnet',
           LOG_LEVEL: config?.['log-level'] ?? 'info',

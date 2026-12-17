@@ -73,7 +73,7 @@ The package owns two files on the `main` volume.
 - **Keys:** `pinSetAt`, a timestamp. The PIN never appears here.
 - **Hand edits:** survive. Sentinel restarts whenever the file changes; removing `pinSetAt` raises the critical task again but leaves the current PIN in place.
 
-Everything else reaches Sentinel as environment variables that the package sets on every start, so they cannot be overridden by hand: `ELECTRUM_HOST`, `ELECTRUM_PORT`, `ELECTRUM_PROTOCOL` (`tcp`), `MEMPOOL_API_URL`, `SENTINEL_ALLOWED_HOSTS`, `BITCOIN_NETWORK` (`mainnet`), `LOG_LEVEL` and `SENTINEL_PIN` (`startos`). Electrum server settings saved in the app itself would take precedence over the Electrum variables, but the web app only offers those settings on desktop.
+The package manages the remaining settings as environment variables at startup, so they cannot be overridden by hand: `ELECTRUM_HOST`, `ELECTRUM_PORT`, `ELECTRUM_PROTOCOL` (`tcp`), `MEMPOOL_API_URL`, `SENTINEL_ALLOWED_HOSTS`, `BITCOIN_NETWORK` (`mainnet`), `LOG_LEVEL` and `SENTINEL_PIN` (`startos`). Electrum server settings saved in the app itself would take precedence over the Electrum variables, but the web app only offers those settings on desktop.
 
 ## Dependencies
 
@@ -84,7 +84,9 @@ Electrs is always required. mempool is required only while the Configure action'
 | Electrs    | Always                       | `electrs`, `sync` | Address balances and transaction history over the Electrum protocol, plaintext on the bridge |
 | mempool    | While no override URL is set | `webui`           | Historical BTC prices and transaction details for statements, through its web UI's API proxy |
 
-StartOS shows Electrs as unmet while it is still indexing, because its `sync` check is not yet passing. While Electrs is not installed at all, Sentinel is pointed at an address in its own container that nothing answers, so it can never fall back to another Electrum server on the same machine. With an override set, statements use that URL; with none set and mempool not installed, they use public `mempool.space`.
+StartOS shows Electrs as unmet while it is still indexing, because its `sync` check is not yet passing. When the Electrs bridge address is unavailable, the package unsets `ELECTRUM_HOST` and `ELECTRUM_PORT`. Sentinel exits at startup with an error naming `ELECTRUM_HOST` and does not try another Electrum server. StartOS restarts Sentinel when the address appears.
+
+With a mempool URL override set, statements use that URL. With none set and mempool not installed, statements use public `mempool.space`.
 
 ## Network Access and Interfaces
 
@@ -120,9 +122,9 @@ One task, **Set PIN**, of `critical` severity. The package raises it while `star
 
 One check, shown as **Web Interface**.
 
-| Check     | Probes                                | Failure means                                                                                                                                                                                                                                                  |
-| --------- | ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `primary` | Whether Sentinel listens on port 3400 | Sentinel exited or has not started. It waits for Electrs to answer before it starts listening, so a check that stays failing while Electrs is stopped, missing or indexing is expected and clears on its own once Electrs is ready. Otherwise, check the logs. |
+| Check     | Probes                                | Failure means                                                                        |
+| --------- | ------------------------------------- | ------------------------------------------------------------------------------------ |
+| `primary` | Whether Sentinel listens on port 3400 | Expected until [Electrs](#dependencies) is ready. If it still fails, check the logs. |
 
 ## Backups and Restore
 
@@ -134,7 +136,7 @@ A restored instance needs nothing re-entered. On its first start, `data-owner` f
 
 1. **Mainnet only.** The package always runs Sentinel on Bitcoin mainnet.
 2. **Electrs only.** Balances and history always come from the Electrs service on this server; the desktop app's choice of Electrum server is not offered here.
-3. **The web app is unavailable while Electrs is not ready.** Sentinel waits for Electrs before it serves anything, so while Electrs is stopped, missing or still indexing, the web app does not load.
+3. **The web app is unavailable while Electrs is missing, stopped, or still indexing.**
 4. **One PIN for the whole app.** There are no separate users or profiles; the PIN comes from the Set PIN action.
 
 ---
