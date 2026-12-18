@@ -5,7 +5,7 @@ import { electrsHostId, electrsPort } from './utils'
 /** Resolve the plaintext Electrum endpoint Electrs exposes on the internal bridge. */
 export async function resolveElectrs(
   effects: T.Effects,
-): Promise<{ host: string; port: string }> {
+): Promise<{ host: string; port: string } | null> {
   // StartOS re-runs main when the bridge address appears or changes.
   const address = await sdk.host
     .getBridgeAddress(effects, {
@@ -16,11 +16,7 @@ export async function resolveElectrs(
       ssl: false,
     })
     .const()
-  if (address == null) {
-    // Nothing listens on this container's loopback, so Sentinel stays offline until
-    // Electrs is installed. The server's port 50001 may belong to another service.
-    return { host: '127.0.0.1', port: String(electrsPort) }
-  }
+  if (address == null) return null
   const separator = address.lastIndexOf(':')
   return {
     host: address.slice(0, separator),

@@ -12,4 +12,4 @@ bare clone with no workspace, the full guide is at <https://docs.start9.com/pack
 - **`data-owner` must stay ahead of `primary`.** The image runs as `node`, but StartOS creates and restores the volume as root.
 - **Host and interface ids feed the host allowlist.** `main.ts` reads interface `main` on host `ui`, port 3400; renaming either silently empties `SENTINEL_ALLOWED_HOSTS`.
 - **Dependency host ids are written out**, because electrs-startos and mempool-startos aren't npm dependencies here: Electrs is host `electrum` on 50001 and mempool is host `main` on 8080, both plaintext on the bridge (`ssl: false`).
-- **Don't add `fallbackPort` to the Electrs lookup.** Port 50001 on the server can belong to Fulcrum; while Electrs is absent, Sentinel points at its own loopback instead.
+- **Don't add `fallbackPort` to the Electrs lookup.** Port 50001 on the server can belong to Fulcrum.
