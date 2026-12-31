@@ -7,7 +7,8 @@ export const manifest = setupManifest({
   title: 'Bitcoin Control Center',
   license: 'Apache-2.0',
   packageRepo: 'https://github.com/Start9-Community/hoseki-sentinel-startos',
-  upstreamRepo: 'https://github.com/hoseki-inc/bitcoin-control-center',
+  upstreamRepo:
+    'https://github.com/bitcoin-control-center/bitcoin-control-center',
   marketingUrl: 'https://www.bitcoincontrolcenter.com',
   donationUrl: null,
   description: { short, long },
@@ -15,7 +16,10 @@ export const manifest = setupManifest({
   images: {
     main: {
       // The same image the Umbrel package runs, published by the upstream release.
-      source: { dockerTag: 'ghcr.io/hoseki-inc/bitcoin-control-center:1.5.2' },
+      source: {
+        dockerTag:
+          'ghcr.io/bitcoin-control-center/bitcoin-control-center:1.5.3',
+      },
       arch: ['x86_64', 'aarch64'],
     },
   },
