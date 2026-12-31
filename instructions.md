@@ -2,7 +2,7 @@
 
 ## Documentation
 
-- [Bitcoin Control Center README](https://github.com/hoseki-inc/bitcoin-control-center/blob/main/README.md) — the upstream guide to the application, its settings and its data.
+- [Bitcoin Control Center README](https://github.com/bitcoin-control-center/bitcoin-control-center/blob/main/README.md) — the upstream guide to the application, its settings and its data.
 
 ## Before you begin
 

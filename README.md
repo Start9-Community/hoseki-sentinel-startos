@@ -36,7 +36,7 @@ The package runs the upstream image unmodified: the same multi-arch image the Um
 
 | Item          | Value                                                                                                                                     |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Image         | `ghcr.io/hoseki-inc/bitcoin-control-center`, upstream unmodified                                                                          |
+| Image         | `ghcr.io/bitcoin-control-center/bitcoin-control-center`, upstream unmodified                                                              |
 | Architectures | x86_64, aarch64                                                                                                                           |
 | Entrypoint    | Overridden: `node --enable-source-maps /app/dist/cli.js`, without the image's tini wrapper, since StartOS reaps orphaned processes itself |
 | User          | The image's non-root `node` user                                                                                                          |
@@ -145,7 +145,7 @@ A restored instance needs nothing re-entered. On its first start, `data-owner` f
 
 ```yaml
 package_id: hoseki-sentinel
-image: ghcr.io/hoseki-inc/bitcoin-control-center
+image: ghcr.io/bitcoin-control-center/bitcoin-control-center
 architectures: [x86_64, aarch64]
 subcontainers: [sentinel]
 volumes:
